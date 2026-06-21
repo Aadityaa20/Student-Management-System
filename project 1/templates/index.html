@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🎓 Student Management System</h1>
+
+<div class="stats">
+Total Students: {{ total }}
+</div>
+
+<form action="/search" method="POST">
+    <input type="text"
+           name="keyword"
+           placeholder="Search Student">
+    <button type="submit">Search</button>
+</form>
+
+<form action="/add" method="POST">
+
+<input type="text"
+       name="name"
+       placeholder="Full Name"
+       required>
+
+<input type="email"
+       name="email"
+       placeholder="Email"
+       required>
+
+<input type="text"
+       name="course"
+       placeholder="Course"
+       required>
+
+<input type="text"
+       name="phone"
+       placeholder="Phone Number"
+       required>
+
+<select name="gender" required>
+    <option value="">Gender</option>
+    <option>Male</option>
+    <option>Female</option>
+    <option>Other</option>
+</select>
+
+<input type="date"
+       name="dob"
+       required>
+
+<input type="text"
+       name="address"
+       placeholder="Address"
+       required>
+
+<button type="submit">
+Add Student
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Course</th>
+<th>Phone</th>
+<th>Gender</th>
+<th>DOB</th>
+<th>Address</th>
+<th>Action</th>
+</tr>
+
+{% for s in students %}
+
+<tr>
+
+<td>{{ s[0] }}</td>
+<td>{{ s[1] }}</td>
+<td>{{ s[2] }}</td>
+<td>{{ s[3] }}</td>
+<td>{{ s[4] }}</td>
+<td>{{ s[5] }}</td>
+<td>{{ s[6] }}</td>
+<td>{{ s[7] }}</td>
+
+<td>
+
+<a class="edit"
+   href="/edit/{{ s[0] }}">
+Edit
+</a>
+
+<a class="delete"
+   href="/delete/{{ s[0] }}"
+   onclick="return confirmDelete()">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

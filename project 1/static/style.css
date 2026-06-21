@@ -1,0 +1,80 @@
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:linear-gradient(135deg,#74ebd5,#ACB6E5);
+}
+
+.container{
+    width:95%;
+    margin:auto;
+    padding:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+}
+
+.stats{
+    text-align:center;
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+input,
+select{
+    flex:1;
+    min-width:180px;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#4CAF50;
+    color:white;
+}
+
+th,td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+.edit{
+    color:#2196F3;
+    text-decoration:none;
+    margin-right:10px;
+}
+
+.delete{
+    color:red;
+    text-decoration:none;
+}
